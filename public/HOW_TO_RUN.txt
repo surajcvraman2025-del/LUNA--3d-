@@ -1,0 +1,15 @@
+MUSKAN — Music & Starlight
+===========================
+
+How to open this website on your computer:
+
+1. Extract (unzip) this entire folder first — do not run from inside the ZIP preview.
+2. Windows: double-click  Start_MUSKAN.bat
+   (No Python or Node.js required. Your browser will open automatically.)
+   macOS: double-click  Start_MUSKAN.command  (uses built-in python3).
+3. Keep the small terminal window open while listening; close it when finished.
+
+If Windows shows "Windows protected your PC" on the downloaded .bat file:
+  Click "More info" -> "Run anyway".
+  (Or run in a terminal inside this folder: python -m http.server 4173
+   and open http://127.0.0.1:4173/)
