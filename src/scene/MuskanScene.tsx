@@ -18,6 +18,7 @@ import { HybridCameraController } from './HybridCameraController';
 import { PerformanceManager } from './PerformanceManager';
 import { SkySystem } from './SkySystem';
 import { SceneMeta } from '../types/muskan';
+import { assetUrl } from '../utils/assetUrl';
 
 interface SceneAssetsState {
   village: THREE.Group | null;
@@ -91,12 +92,12 @@ function SceneContent() {
       try {
         setLoadProgress({ phase: 'Loading night sky and camera…', progress: 0.12 });
         const [skyPrev, meta, camPath, rTexLow, vTexLow, mTex] = await Promise.all([
-          loadTextureCached('/assets/textures/sky_starfield_preview.webp', true, false),
+          loadTextureCached(assetUrl('assets/textures/sky_starfield_preview.webp'), true, false),
           loadSceneMeta(),
           loadCameraPath(),
-          loadTextureCached('/assets/textures/ridges_color_low.webp', true, false),
-          loadTextureCached('/assets/textures/valley_color_low.webp', true, false),
-          loadTextureCached('/assets/textures/meadow_color.webp', true, false),
+          loadTextureCached(assetUrl('assets/textures/ridges_color_low.webp'), true, false),
+          loadTextureCached(assetUrl('assets/textures/valley_color_low.webp'), true, false),
+          loadTextureCached(assetUrl('assets/textures/meadow_color.webp'), true, false),
         ]);
         if (cancelled) return;
         const fovDeg = (camPath.yfov * 180) / Math.PI;
@@ -112,14 +113,14 @@ function SceneContent() {
         setLoadProgress({ phase: 'Loading alpine terrain and village…', progress: 0.36 });
 
         const [ridgesLow, ridgesWings, valleyLow, valleyWings, riverLow, meadowLow, meadowWings, village] = await Promise.all([
-          loadGlbCached('/assets/ridges_low.glb'),
-          loadGlbCached('/assets/ridges_wings.glb'),
-          loadGlbCached('/assets/valley_low.glb'),
-          loadGlbCached('/assets/valley_wings.glb'),
-          loadGlbCached('/assets/river_low.glb'),
-          loadGlbCached('/assets/meadow_low.glb'),
-          loadGlbCached('/assets/meadow_wings.glb'),
-          loadGlbCached('/assets/village.glb'),
+          loadGlbCached(assetUrl('assets/ridges_low.glb')),
+          loadGlbCached(assetUrl('assets/ridges_wings.glb')),
+          loadGlbCached(assetUrl('assets/valley_low.glb')),
+          loadGlbCached(assetUrl('assets/valley_wings.glb')),
+          loadGlbCached(assetUrl('assets/river_low.glb')),
+          loadGlbCached(assetUrl('assets/meadow_low.glb')),
+          loadGlbCached(assetUrl('assets/meadow_wings.glb')),
+          loadGlbCached(assetUrl('assets/village.glb')),
         ]);
         if (cancelled) return;
         setAssets((prev) => ({
@@ -136,11 +137,11 @@ function SceneContent() {
         setLoadProgress({ phase: 'Placing forests, stones, and wildflowers…', progress: 0.68, ready: true });
 
         const [pines, stones, meadowRocks, grass, wildflowers] = await Promise.all([
-          loadInstanceBin('/assets/instances/pines.bin'),
-          loadInstanceBin('/assets/instances/stones.bin'),
-          loadInstanceBin('/assets/instances/meadow_rocks.bin'),
-          loadInstanceBin('/assets/instances/grass.bin'),
-          loadInstanceBin('/assets/instances/wildflowers.bin'),
+          loadInstanceBin(assetUrl('assets/instances/pines.bin')),
+          loadInstanceBin(assetUrl('assets/instances/stones.bin')),
+          loadInstanceBin(assetUrl('assets/instances/meadow_rocks.bin')),
+          loadInstanceBin(assetUrl('assets/instances/grass.bin')),
+          loadInstanceBin(assetUrl('assets/instances/wildflowers.bin')),
         ]);
         if (cancelled) return;
         setAssets((prev) => ({
@@ -154,7 +155,7 @@ function SceneContent() {
         setLoadProgress({ phase: 'Refining moonlight sky and terrain…', progress: 0.88, ready: true });
 
         // High-res sky texture upgrade
-        const skyFull = await loadTextureCached('/assets/textures/sky_starfield.webp', true, false);
+        const skyFull = await loadTextureCached(assetUrl('assets/textures/sky_starfield.webp'), true, false);
         if (cancelled) return;
         setAssets((prev) => ({ ...prev, skyTex: skyFull }));
         setLoadProgress({ phase: 'Ready', progress: 1.0, ready: true, upgraded: true });
@@ -178,17 +179,21 @@ function SceneContent() {
     let cancelled = false;
     async function syncPresetLods() {
       try {
-        const rTexUrl = preset.useLowTextures
-          ? '/assets/textures/ridges_color_low.webp'
-          : '/assets/textures/ridges_color.webp';
-        const vTexUrl = preset.useLowTextures
-          ? '/assets/textures/valley_color_low.webp'
-          : '/assets/textures/valley_color.webp';
+        const rTexUrl = assetUrl(
+          preset.useLowTextures
+            ? 'assets/textures/ridges_color_low.webp'
+            : 'assets/textures/ridges_color.webp'
+        );
+        const vTexUrl = assetUrl(
+          preset.useLowTextures
+            ? 'assets/textures/valley_color_low.webp'
+            : 'assets/textures/valley_color.webp'
+        );
         const [ridges, valley, river, meadow, ridgesTex, valleyTex] = await Promise.all([
-          loadGlbCached(`/assets/ridges_${preset.ridgeLod}.glb`),
-          loadGlbCached(`/assets/valley_${preset.valleyLod}.glb`),
-          loadGlbCached(`/assets/river_${preset.riverLod}.glb`),
-          loadGlbCached(`/assets/meadow_${preset.meadowLod}.glb`),
+          loadGlbCached(assetUrl(`assets/ridges_${preset.ridgeLod}.glb`)),
+          loadGlbCached(assetUrl(`assets/valley_${preset.valleyLod}.glb`)),
+          loadGlbCached(assetUrl(`assets/river_${preset.riverLod}.glb`)),
+          loadGlbCached(assetUrl(`assets/meadow_${preset.meadowLod}.glb`)),
           loadTextureCached(rTexUrl, true, false),
           loadTextureCached(vTexUrl, true, false),
         ]);

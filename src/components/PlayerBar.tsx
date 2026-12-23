@@ -11,6 +11,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useMuskanStore } from '../store/useMuskanStore';
+import { assetUrl } from '../utils/assetUrl';
 
 interface PlayerBarProps {
   onTogglePlay: () => void;
@@ -56,7 +57,7 @@ export function PlayerBar({ onTogglePlay, onPrev, onNext, onSeek }: PlayerBarPro
         <div className="player-track">
           <img
             className="player-cover"
-            src={track?.coverUrl || '/covers/stillwater.svg'}
+            src={track?.coverUrl || assetUrl('covers/stillwater.svg')}
             alt={track ? `${track.title} album artwork` : 'Album artwork'}
             width={48}
             height={48}

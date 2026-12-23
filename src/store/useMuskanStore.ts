@@ -10,6 +10,7 @@ import {
   Track,
 } from '../types/muskan';
 import { detectRecommendedPreset } from '../config/graphicsPresets';
+import { assetUrl } from '../utils/assetUrl';
 
 const STORAGE_KEY = 'muskan-state-v1';
 
@@ -21,8 +22,8 @@ export const BUNDLED_TRACKS: Track[] = [
     album: 'Starlight Sessions',
     instrument: 'Quiet piano',
     duration: 48,
-    url: '/audio/stillwater.wav',
-    coverUrl: '/covers/stillwater.svg',
+    url: assetUrl('audio/stillwater.wav'),
+    coverUrl: assetUrl('covers/stillwater.svg'),
     source: 'bundled',
   },
   {
@@ -32,8 +33,8 @@ export const BUNDLED_TRACKS: Track[] = [
     album: 'Starlight Sessions',
     instrument: 'Ambient guitar',
     duration: 48,
-    url: '/audio/blue-hour.wav',
-    coverUrl: '/covers/blue-hour.svg',
+    url: assetUrl('audio/blue-hour.wav'),
+    coverUrl: assetUrl('covers/blue-hour.svg'),
     source: 'bundled',
   },
   {
@@ -43,8 +44,8 @@ export const BUNDLED_TRACKS: Track[] = [
     album: 'Starlight Sessions',
     instrument: 'Soft synthesizer',
     duration: 48,
-    url: '/audio/emberlight.wav',
-    coverUrl: '/covers/emberlight.svg',
+    url: assetUrl('audio/emberlight.wav'),
+    coverUrl: assetUrl('covers/emberlight.svg'),
     source: 'bundled',
   },
 ];
@@ -101,7 +102,7 @@ const restoredLocalTracks: Track[] = (initialPref.localTrackRefs ?? []).map((ref
   fileSize: ref.fileSize,
   duration: ref.duration || 0,
   url: '',
-  coverUrl: '/covers/stillwater.svg',
+  coverUrl: assetUrl('covers/stillwater.svg'),
   source: 'local',
   needsRelink: true,
 }));

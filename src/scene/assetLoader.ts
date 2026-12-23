@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CameraPathData, SceneMeta } from '../types/muskan';
+import { assetUrl } from '../utils/assetUrl';
 
 export interface InstanceBuffer {
   count: number;
@@ -111,13 +112,13 @@ export function loadInstanceBin(url: string): Promise<InstanceBuffer> {
 }
 
 export async function loadSceneMeta(): Promise<SceneMeta> {
-  const res = await fetch('/assets/scene_meta.json');
+  const res = await fetch(assetUrl('assets/scene_meta.json'));
   if (!res.ok) throw new Error('Could not load scene metadata');
   return res.json() as Promise<SceneMeta>;
 }
 
 export async function loadCameraPath(): Promise<CameraPathData> {
-  const res = await fetch('/assets/camera_path.json');
+  const res = await fetch(assetUrl('assets/camera_path.json'));
   if (!res.ok) throw new Error('Could not load camera path');
   return res.json() as Promise<CameraPathData>;
 }

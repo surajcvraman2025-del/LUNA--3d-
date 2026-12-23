@@ -16,6 +16,7 @@ import { WebGLFallback } from './components/WebGLFallback';
 import { MuskanScene } from './scene/MuskanScene';
 import { useMuskanStore } from './store/useMuskanStore';
 import { Track } from './types/muskan';
+import { assetUrl } from './utils/assetUrl';
 
 function isFormControlFocused(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -258,7 +259,7 @@ export default function App() {
           album: meta.album,
           duration: dur,
           url,
-          coverUrl: meta.coverUrl || '/covers/blue-hour.svg',
+          coverUrl: meta.coverUrl || assetUrl('covers/blue-hour.svg'),
           source: 'local',
           fileKey,
           fileName: file.name,
